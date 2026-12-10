@@ -1,24 +1,25 @@
-/* HIIT: dark base, full-screen colour fields during a workout.
-   Work is sodium yellow with ink text, rest is cobalt with white text.
+/* HIIT: soft plum-grey base, full-screen colour fields during a workout.
+   Work is soft coral with dark wine text, rest is mint with dark green text.
    They differ in lightness as well as hue, and every phase is also named in words. */
 :root {
-  --ink: #10131a;
-  --surface: #191d27;
-  --surface-2: #222836;
-  --line: #2c3344;
-  --text: #f1f0ea;
-  --muted: #a3aaba;
-  --work: #ffc629;
-  --on-work: #10131a;
-  --rest: #2552e0;
-  --on-rest: #ffffff;
-  --prep: #3a4153;
-  --ease: #1e6b59;
-  --danger: #ff8a7a;
+  --ink: #26202a;
+  --surface: #302834;
+  --surface-2: #3b3240;
+  --line: #4a404f;
+  --text: #f3ecee;
+  --muted: #bcb0b9;
+  --work: #f19a8c;
+  --on-work: #3a1712;
+  --rest: #a8dcc3;
+  --on-rest: #163528;
+  --prep: #3b3240;
+  --ease: #cbb5dc;
+  --on-ease: #2b1c36;
+  --danger: #f19a8c;
   --display: "Big Shoulders Display", "Avenir Next Condensed", "Arial Narrow", sans-serif;
   --body: "Barlow", -apple-system, system-ui, sans-serif;
-  --r-sm: 10px;
-  --r-md: 16px;
+  --r-sm: 12px;
+  --r-md: 20px;
   --safe-t: env(safe-area-inset-top, 0px);
   --safe-b: env(safe-area-inset-bottom, 0px);
   color-scheme: dark;
@@ -47,7 +48,7 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid 
   position: fixed; inset: auto 0 0 0; z-index: 10;
   display: grid; grid-template-columns: 1fr 1fr;
   padding: 8px 16px calc(var(--safe-b) + 8px);
-  background: rgba(16, 19, 26, 0.92);
+  background: rgba(38, 32, 42, 0.92);
   backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
   border-top: 1px solid var(--line);
 }
@@ -84,7 +85,7 @@ p { margin: 0; }
 .seg button {
   flex: 1 1 0; min-width: 52px; min-height: 46px; padding: 0 10px;
   border-radius: var(--r-sm); font-weight: 600;
-  border: 2px solid rgba(16, 19, 26, 0.28);
+  border: 2px solid rgba(58, 23, 18, 0.28);
 }
 .seg button[aria-pressed="true"] { background: var(--on-work); color: var(--work); border-color: var(--on-work); }
 .build .hint { font-size: 14px; margin-top: 8px; opacity: 0.8; }
@@ -128,7 +129,7 @@ p { margin: 0; }
   width: 100%; min-height: 48px; padding: 0 12px; border-radius: var(--r-sm);
   background: var(--ink); color: var(--text); border: 1px solid var(--line); font: 400 17px/1 var(--body);
 }
-.my-input::placeholder { color: #7c8496; }
+.my-input::placeholder { color: #9a8d97; }
 .my-input:focus { border-color: var(--work); outline: none; }
 .my-remove { min-height: 44px; padding: 0 6px; color: var(--muted); font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
 .add-move { min-height: 48px; width: 100%; margin: 10px 0 4px; border-radius: var(--r-sm); border: 2px dashed var(--line); font-weight: 600; }
@@ -169,7 +170,7 @@ p { margin: 0; }
 }
 .player[data-kind="work"], .player[data-kind="emom"], .player[data-kind="amrap"] { --bg: var(--work); --fg: var(--on-work); }
 .player[data-kind="rest"] { --bg: var(--rest); --fg: var(--on-rest); }
-.player[data-kind="warm"], .player[data-kind="cool"] { --bg: var(--ease); --fg: #fff; }
+.player[data-kind="warm"], .player[data-kind="cool"] { --bg: var(--ease); --fg: var(--on-ease); }
 .player[data-kind="prep"] { --bg: var(--prep); --fg: var(--text); }
 .bar { position: absolute; top: 0; left: 0; height: 5px; width: 100%; background: currentColor; opacity: 0.85; transform-origin: left; transform: scaleX(0); }
 .p-top { display: flex; justify-content: space-between; align-items: center; min-height: 48px; }
@@ -235,7 +236,7 @@ p { margin: 0; }
 .notice { margin-top: 12px; color: var(--muted); font-size: 15px; }
 
 /* dialog */
-.sheet-bg { position: fixed; inset: 0; z-index: 40; background: rgba(5, 7, 10, 0.6); display: flex; align-items: flex-end; justify-content: center; }
+.sheet-bg { position: fixed; inset: 0; z-index: 40; background: rgba(20, 14, 22, 0.6); display: flex; align-items: flex-end; justify-content: center; }
 .sheet { width: 100%; max-width: 560px; background: var(--surface); color: var(--text); border-radius: 20px 20px 0 0; padding: 22px 20px calc(var(--safe-b) + 18px); }
 .sheet h2 { font-size: 34px; }
 .sheet p { color: var(--muted); margin-bottom: 18px; }
