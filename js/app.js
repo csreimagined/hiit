@@ -262,7 +262,7 @@ function previewView() {
   return `<main class="screen">
     <button class="back" data-act="tab" data-v="home">Back</button>
     <h1 class="preview-title">${esc(plan.title)}</h1>
-    <p class="meta">${fixed ? `${mins(total)} in total. 60 seconds each, straight through.` : `${mins(total)} in total. ${level}, ${kitWords(src.kit || [])}.`}</p>
+    <p class="meta">${fixed ? `${mins(total)} in total. 60 seconds each, 10 seconds rest between.` : `${mins(total)} in total. ${level}, ${kitWords(src.kit || [])}.`}</p>
     <div class="actions"><button class="btn btn-primary" data-act="start">Start workout</button>${fixed ? "" : '<button class="btn btn-ghost" data-act="shuffle">Shuffle moves</button>'}</div>
     ${body}
   </main>`;

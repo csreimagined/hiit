@@ -169,7 +169,7 @@ export function buildCustom({ moves, work, rest, rounds, roundRest = 0 }) {
 }
 
 export const PRESETS = [
-  { id: "morning", name: "Morning routine", blurb: "Nine mobility moves, 60 seconds each, no rest. A gentle start to the day." },
+  { id: "morning", name: "Morning routine", blurb: "Nine mobility moves, 60 seconds each with a 10-second break between. A gentle start to the day." },
   { id: "tabata", name: "Tabata", blurb: "8 rounds of 20 seconds flat out, 10 seconds rest. One move." },
   { id: "tabata4", name: "Tabata x4", blurb: "Warm-up, four Tabata blocks with a minute between, cool-down." },
   { id: "emom", name: "EMOM 12", blurb: "Every minute on the minute: do the reps, rest until the next minute." },
@@ -182,7 +182,7 @@ export const MORNING = ["Lymphatic hops", "Body waves", "Trunk twists", "Arm wav
 
 export function buildPreset(id, { level, kit = [], seed = Date.now() }) {
   if (id === "morning") {
-    const plan = buildCustom({ moves: MORNING, work: 60, rest: 0, rounds: 1 });
+    const plan = buildCustom({ moves: MORNING, work: 60, rest: 10, rounds: 1 });
     return { ...plan, title: "Morning routine", source: { type: "preset", id, level, kit } };
   }
   const r = rng(seed);
