@@ -255,7 +255,7 @@ function previewView() {
       if (g.kind === "amrap") amount = `${m.reps} reps`;
       else if (g.kind === "emom") amount = `${m.reps} reps, ${m.n} times`;
       else amount = `${lo === hi ? lo + "s" : `${lo} to ${hi}s`}${m.n > 1 ? `, ${m.n} times` : ""}`;
-      return `<li class="move">${ex ? `<span data-fig="${ex.id}"></span>` : `<span class="fig-blank num" aria-hidden="true">${[...g.moves.keys()].indexOf(id) + 1}</span>`}<span>${esc(name)}</span><span class="amount num">${amount}</span></li>`;
+      return `<li class="move">${ex ? `<span data-fig="${ex.id}"></span>` : `<span class="fig-blank num" aria-hidden="true">${[...g.moves.keys()].indexOf(id) + 1}</span>`}<span class="move-text"><span class="move-name">${esc(name)}</span>${ex && ex.role === "routine" && ex.cue ? `<span class="move-cue">${esc(ex.cue)}</span>` : ""}</span><span class="amount num">${amount}</span></li>`;
     }).join("");
     return `<section class="group"><div class="group-head"><h3>${g.title}</h3><span class="num">${clock(g.secs)}</span></div><ul class="moves">${rows}</ul></section>`;
   }).join("");
