@@ -33,6 +33,8 @@ ok(c.steps[1].ex === "push-ups" && c.steps[3].name === "my thing" && !c.steps[3]
 ok(c.steps[c.steps.length - 1].kind === "work", "custom ends on work");
 const c0 = buildCustom({ moves: ["A", "B"], work: 60, rest: 10, rounds: 2, roundRest: 0 });
 ok(planSeconds(c0) === PREP + 4 * 60 + 3 * 10, "custom no round rest");
+const mr = buildPreset("morning", { level: "easy", kit: [] });
+ok(planSeconds(mr) === PREP + 9 * 60 && mr.steps.filter(s => s.kind === "rest").length === 0, "morning routine is 9 x 60s, no rest");
 const q = buildQuick({ work: 40, rest: 20, rounds: 8 });
 ok(planSeconds(q) === PREP + 8 * 40 + 7 * 20, "quick total");
 const L = locate(q, 0); ok(L.i === 0 && L.left === PREP, "locate start");

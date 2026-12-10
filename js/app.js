@@ -224,15 +224,16 @@ function groups(plan) {
     if (s.kind === "emom" && !cur) add("Every minute on the minute", "emom");
     if (s.kind === "amrap") { add("As many rounds as you can", "amrap"); s.list.forEach((m) => cur.moves.set(m.ex, { n: 1, reps: m.reps, secs: [] })); cur.secs = s.secs; return; }
     if (s.kind === "work" && (!cur || cur.kind !== "work")) {
-      const name = plan.source.type === "generated" ? `Circuit ${++circuit}` : plan.source.id === "tabata4" ? `Tabata ${++block}` : "Main set";
+      const name = plan.source.type === "generated" ? `Circuit ${++circuit}` : plan.source.id === "tabata4" ? `Tabata ${++block}` : plan.source.id === "morning" ? "Nine moves" : "Main set";
       add(name, "work");
     }
     if (!cur) return;
     cur.secs += s.secs;
-    if (s.ex) {
-      const m = cur.moves.get(s.ex) || { n: 0, reps: s.reps, secs: [] };
+    const key = s.name ? "name:" + s.name : s.ex;
+    if (key) {
+      const m = cur.moves.get(key) || { n: 0, reps: s.reps, secs: [], ex: s.ex, name: s.name };
       m.n++; m.secs.push(s.secs);
-      cur.moves.set(s.ex, m);
+      cur.moves.set(key, m);
     }
   });
   return out;
@@ -243,24 +244,26 @@ function previewView() {
   const total = planSeconds(plan) - PREP;
   const src = plan.source;
   const level = LEVELS[src.level] ? LEVELS[src.level].label : "";
+  const fixed = src.id === "morning";
   const body = groups(plan).map((g) => {
     if (g.breather) return `<div class="breather">${g.secs === 60 ? "One minute" : clock(g.secs)} breather</div>`;
     const rows = [...g.moves].map(([id, m]) => {
-      const ex = exercise(id);
+      const ex = m.ex ? exercise(m.ex) : exercise(id);
+      const name = m.name || (ex && ex.name);
       const lo = Math.min(...(m.secs.length ? m.secs : [0])), hi = Math.max(...(m.secs.length ? m.secs : [0]));
       let amount;
       if (g.kind === "amrap") amount = `${m.reps} reps`;
       else if (g.kind === "emom") amount = `${m.reps} reps, ${m.n} times`;
       else amount = `${lo === hi ? lo + "s" : `${lo} to ${hi}s`}${m.n > 1 ? `, ${m.n} times` : ""}`;
-      return `<li class="move"><span data-fig="${id}"></span><span>${esc(ex.name)}</span><span class="amount num">${amount}</span></li>`;
+      return `<li class="move">${ex ? `<span data-fig="${ex.id}"></span>` : `<span class="fig-blank num" aria-hidden="true">${[...g.moves.keys()].indexOf(id) + 1}</span>`}<span>${esc(name)}</span><span class="amount num">${amount}</span></li>`;
     }).join("");
     return `<section class="group"><div class="group-head"><h3>${g.title}</h3><span class="num">${clock(g.secs)}</span></div><ul class="moves">${rows}</ul></section>`;
   }).join("");
   return `<main class="screen">
     <button class="back" data-act="tab" data-v="home">Back</button>
     <h1 class="preview-title">${esc(plan.title)}</h1>
-    <p class="meta">${mins(total)} in total. ${level}, ${kitWords(src.kit || [])}.</p>
-    <div class="actions"><button class="btn btn-primary" data-act="start">Start workout</button><button class="btn btn-ghost" data-act="shuffle">Shuffle moves</button></div>
+    <p class="meta">${fixed ? `${mins(total)} in total. 60 seconds each, straight through.` : `${mins(total)} in total. ${level}, ${kitWords(src.kit || [])}.`}</p>
+    <div class="actions"><button class="btn btn-primary" data-act="start">Start workout</button>${fixed ? "" : '<button class="btn btn-ghost" data-act="shuffle">Shuffle moves</button>'}</div>
     ${body}
   </main>`;
 }
@@ -447,7 +450,8 @@ function stepText(plan, L) {
     const label = s.kind === "warm" ? "Warm-up" : "Cool-down";
     Object.assign(t, { phase: label, name: ex.name, cue: ex.cue, fig: ex, next: nx ? `Next: ${nx.name}` : "", say: firstOf(s.kind) ? `${label}. ${ex.name}.` : ex.name });
   } else if (s.kind === "work") {
-    const sub = s.rounds ? (generated ? `Circuit ${s.block}, round ${s.round} of ${s.rounds}` : `Round ${s.round} of ${s.rounds}`) : "";
+    const works = plan.steps.filter((x) => x.kind === "work");
+    const sub = s.rounds === 1 ? `Move ${works.indexOf(s) + 1} of ${works.length}` : s.rounds ? (generated ? `Circuit ${s.block}, round ${s.round} of ${s.rounds}` : `Round ${s.round} of ${s.rounds}`) : "";
     if (ex) Object.assign(t, { phase: "Work", sub, name: ex.name, cue: ex.cue, fig: ex, next: nx ? (nx.name === ex.name ? `Then: ${nx.name} again` : `Then: ${nx.name}`) : "Last one", say: s.rounds > 1 && s.round === s.rounds && plan.steps[L.i - 1] && plan.steps[L.i - 1].round !== s.round ? `Last round. ${ex.name}.` : ex.name });
     else Object.assign(t, { phase: "Work", sub, next: s.round === s.rounds ? "Last round" : "", say: s.round === s.rounds ? "Last round. Work." : "Work." });
   } else if (s.kind === "emom") {
