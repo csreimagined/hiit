@@ -78,6 +78,27 @@ const cobra2 = with_(cobra, { h: [74, 66], n: [69, 74], le: [68, 84] });
 const chestOpen = with_(stand, { le: [42, 34], lw: [34, 40], re: [42, 34], rw: [34, 40] });
 const chestOpen2 = with_(stand, { le: [40, 32], lw: [31, 37], re: [40, 32], rw: [31, 37], h: [49, 16] });
 
+
+/* ---------- morning routine ---------- */
+const shift = (pose, dx, dy) => { const o = {}; for (const k in pose) o[k] = [pose[k][0] + dx, pose[k][1] + dy]; return o; };
+const hopDip = with_(standF, { p: [50, 56], n: [50, 30], h: [50, 20], lk: [44, 74], rk: [56, 74], le: [42, 43], lw: [41, 55], re: [58, 43], rw: [59, 55] });
+const hopUp = shift(standF, 0, -7);
+const waveA = S({ h: [57, 19], n: [56, 29], p: [44, 55], le: [62, 17], lw: [66, 5], re: [62, 17], rw: [66, 5], lk: [53, 73], la: [50, 91], rk: [53, 73], ra: [50, 91] });
+const waveB = S({ h: [44, 19], n: [45, 29], p: [57, 53], le: [50, 16], lw: [54, 4], re: [50, 16], rw: [54, 4], lk: [52, 72], la: [50, 91], rk: [52, 72], ra: [50, 91] });
+const wideF = with_(standF, { lk: [42, 72], la: [38, 91], rk: [58, 72], ra: [62, 91] });
+const twistA = with_(wideF, { h: [52, 17], le: [55, 34], lw: [65, 38], re: [62, 35], rw: [71, 43] });
+const twistB = mirror(twistA);
+const armWaveA = with_(standF, { le: [39, 24], lw: [27, 31], re: [61, 24], rw: [73, 31] });
+const armWaveB = with_(standF, { le: [39, 31], lw: [27, 24], re: [61, 31], rw: [73, 24] });
+const deadFwd = with_(stand, { le: [56, 39], lw: [66, 47], re: [56, 39], rw: [66, 47] });
+const deadBack = with_(stand, { p: [50, 55], n: [50, 29], h: [50, 19], lk: [53, 73], rk: [53, 73], le: [45, 40], lw: [36, 47], re: [45, 40], rw: [36, 47] });
+const golfLow = with_(wideF, { h: [48, 18], le: [44, 41], lw: [38, 55], re: [47, 42], rw: [39, 56] });
+const golfHigh = with_(wideF, { h: [51, 17], le: [59, 21], lw: [66, 12], re: [58, 23], rw: [65, 13] });
+const plieUp = with_(wideF, { le: [40, 38], lw: [33, 47], re: [60, 38], rw: [67, 47] });
+const plieDown = S({ h: [50, 27], n: [50, 37], p: [50, 62], le: [39, 36], lw: [28, 34], re: [61, 36], rw: [72, 34], lk: [36, 74], la: [38, 91], rk: [64, 74], ra: [62, 91] });
+const horse = S({ h: [50, 30], n: [50, 40], p: [50, 66], le: [41, 52], lw: [37, 64], re: [59, 52], rw: [63, 64], lk: [32, 70], la: [32, 91], rk: [68, 70], ra: [68, 91] });
+const horse2 = with_(horse, { h: [50, 28], n: [50, 38], le: [41, 50], re: [59, 50] });
+
 // kit: bw bodyweight, db dumbbells, kb kettlebell. type: cardio, lower, upper, core, full.
 // level: lowest level it suits (1 easy, 2 medium, 3 hard). reps: [easy, medium, hard] for EMOM and AMRAP.
 // hold: true for timed holds, kept out of rep-based formats. sides: alternate sides each rep.
@@ -127,6 +148,18 @@ export const EXERCISES = [
   { id: "kb-deadlifts", name: "Kettlebell deadlifts", kit: "kb", type: "lower", level: 1, impact: "low", equip: "kb", view: "side", poses: [stand, hinge], tempo: 850, reps: [10, 12, 15], cue: "Bell between your feet, hinge and stand tall." },
   { id: "kb-lunges", name: "Goblet reverse lunges", kit: "kb", type: "lower", level: 2, impact: "low", equip: "kb", view: "side", poses: [gobletStand, with_(lunge, { le: [52, 52], lw: [54, 46], re: [52, 52], rw: [54, 46] })], tempo: 850, reps: [8, 12, 14], sides: true, cue: "Bell at your chest, step back and lower, alternate legs." },
   { id: "kb-press", name: "Kettlebell push press", kit: "kb", type: "upper", level: 2, impact: "low", equip: "kb", view: "side", poses: [rackStand, pressUp], tempo: 650, reps: [6, 8, 10], sides: true, cue: "One arm at a time, dip and drive the bell overhead." },
+
+
+  // morning routine (role "routine": never picked by the generator)
+  { id: "lymphatic-hops", name: "Lymphatic hops", role: "routine", kit: "bw", view: "front", poses: [hopDip, hopUp], tempo: 280, cue: "Small, easy bounces on the balls of your feet. Knees soft, arms loose." },
+  { id: "body-waves", name: "Body waves", role: "routine", kit: "bw", view: "side", poses: [waveA, waveB], tempo: 900, cue: "Arms overhead. Roll a wave down through chest and hips, then back up." },
+  { id: "trunk-twists", name: "Trunk twists", role: "routine", kit: "bw", view: "front", poses: [twistA, twistB], tempo: 650, cue: "Feet wide. Turn your shoulders side to side and let your arms swing." },
+  { id: "arm-waves", name: "Arm waves", role: "routine", kit: "bw", view: "front", poses: [armWaveA, armWaveB], tempo: 420, cue: "Arms out wide. Ripple them up and down like wings." },
+  { id: "dead-arms", name: "Dead arms", role: "routine", kit: "bw", view: "side", poses: [deadFwd, deadBack], tempo: 520, cue: "Let your arms hang heavy. Swing them loosely forward and back with a small bounce." },
+  { id: "golf-swings", name: "Golf swings", role: "routine", kit: "bw", view: "front", poses: [golfLow, golfHigh], tempo: 750, cue: "Hands together. Swing from low on one side to high over the other shoulder. Switch sides halfway." },
+  { id: "marches", name: "Marches", role: "routine", kit: "bw", view: "side", poses: [marchA, stand, marchB, stand], tempo: 260, cue: "Knees up to hip height, arms swinging. Stay tall." },
+  { id: "ballet-squats", name: "Ballet squats", role: "routine", kit: "bw", view: "front", poses: [plieUp, plieDown], tempo: 1000, cue: "Wide stance, toes turned out. Lower straight down with knees over toes, arms float up." },
+  { id: "horseback-stance", name: "Horseback stance", role: "routine", kit: "bw", view: "front", poses: [horse, horse2], tempo: 1800, cue: "Feet wide, sink down as if on a horse and hold. Chest up, breathe slowly." },
 
   // cool-down
   { id: "hamstring-stretch", name: "Hamstring stretch", role: "cool", kit: "bw", view: "side", poses: [hamstring, hamstring2], tempo: 2000, cue: "Sit tall, reach towards your toes, breathe out." },

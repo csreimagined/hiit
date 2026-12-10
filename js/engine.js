@@ -157,7 +157,7 @@ export function buildCustom({ moves, work, rest, rounds, roundRest = 0 }) {
   const steps = [];
   for (let r = 1; r <= rounds; r++) {
     names.forEach((name, i) => {
-      const match = EXERCISES.find((e) => !e.role && e.name.toLowerCase() === name.toLowerCase());
+      const match = EXERCISES.find((e) => (!e.role || e.role === "routine") && e.name.toLowerCase() === name.toLowerCase());
       steps.push({ kind: "work", secs: work, name, ex: match ? match.id : undefined, round: r, rounds });
       const lastInRound = i === names.length - 1;
       if (lastInRound && r === rounds) return;

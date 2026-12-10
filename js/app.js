@@ -1,7 +1,7 @@
 import { buildGenerated, buildCustom, buildQuick, buildPreset, PRESETS, LEVELS, PREP, planSeconds, locate, rebuild, exercise } from "./engine.js";
 import { figureSVG, setExercise, tick } from "./figure.js";
 import { EXERCISES } from "./exercises.js";
-const EXERCISE_NAMES = EXERCISES.filter((e) => !e.role).map((e) => e.name);
+const EXERCISE_NAMES = EXERCISES.filter((e) => !e.role || e.role === "routine").map((e) => e.name);
 
 /* ---------- storage ---------- */
 const KEY = "hiit.v1";
